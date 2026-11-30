@@ -24,7 +24,7 @@ COPY frontend ./
 RUN npm run build
 
 # Official uv image, pinned by tag and digest. Only used to export uv.lock; it never reaches the runtime.
-FROM ghcr.io/astral-sh/uv:0.13.9@sha256:d3b601f0c7b118bc1753febf7c41cc80981df678445e0254284eecf84db79a7d AS uv
+FROM ghcr.io/astral-sh/uv:0.13.10@sha256:a3ea1357342c1a4bf9a0c53a3deb1b55379aefa037338d8113d5771efa01774f AS uv
 
 FROM ${BUILDER_IMAGE} AS builder
 WORKDIR /build
@@ -47,7 +47,7 @@ RUN uv export --frozen --no-dev --no-emit-project --format requirements-txt --no
     && printf '#!/usr/bin/python3\nfrom kresheen.cli.main import cli\ncli()\n' > /rootfs/kresheen
 
 # Official Grype image, pinned by tag and digest (a static Go binary)
-FROM anchore/grype:v0.121.3@sha256:13113eeceab017260370cf540e1d25442c59665fd07d1b09b66d63bb0c282887 AS grype
+FROM anchore/grype:v0.122.1@sha256:661583704a253c0448ed63998b5ea2cd9d5a76ee71eedc4aed439b8ce3e93a1c AS grype
 
 FROM ${RUNTIME_IMAGE}
 COPY --from=builder /opt/site-packages /opt/site-packages

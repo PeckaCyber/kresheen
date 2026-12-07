@@ -13,7 +13,7 @@ ARG RUNTIME_IMAGE=runtime-default
 # python:3.13-slim-trixie
 FROM python:3.13-slim-trixie@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 AS builder-default
 # gcr.io/distroless/python3-debian13:nonroot (Python 3.13.5)
-FROM gcr.io/distroless/python3-debian13:nonroot@sha256:72de1dda9d4c52c370e2ef2d93c28e3e1a8193c92058b7dfa42bace38a83d114 AS runtime-default
+FROM gcr.io/distroless/python3-debian13:nonroot@sha256:a776eb5b6be753e3b29c1c45ddb7c4f1c1f813c35089f9598686d2b3b2e984ec AS runtime-default
 
 # Node build image, pinned by tag and digest. Runs on the build host's platform (the built files are the same for every architecture).
 FROM --platform=$BUILDPLATFORM node:24-slim@sha256:0e0ff40c39bc087845bfb27465a0df4ea419520094bc35842ff83dd8cbe6f9b6 AS frontend-builder

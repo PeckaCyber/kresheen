@@ -11,7 +11,7 @@ ARG BUILDER_IMAGE=builder-default
 ARG RUNTIME_IMAGE=runtime-default
 
 # python:3.13-slim-trixie
-FROM python:3.13-slim-trixie@sha256:e48f59cdba69a3cbd9ed2cf0f348d90d45a8d350d98134cf1070bc106ee9ed90 AS builder-default
+FROM python:3.13-slim-trixie@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 AS builder-default
 # gcr.io/distroless/python3-debian13:nonroot (Python 3.13.5)
 FROM gcr.io/distroless/python3-debian13:nonroot@sha256:72de1dda9d4c52c370e2ef2d93c28e3e1a8193c92058b7dfa42bace38a83d114 AS runtime-default
 
